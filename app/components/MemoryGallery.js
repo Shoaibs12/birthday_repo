@@ -41,7 +41,7 @@ const moreMomentsReel = [
     caption: 'Graceful Elegance'
   },
   {
-    src: '/assets/sahil/WhatsApp Image 2026-11-29 at 2.55.35 PM (1).jpeg',
+    src: '/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.42 PM (1).jpeg',
     caption: 'Radiant Smile'
   },
   {
@@ -57,16 +57,8 @@ const moreMomentsReel = [
     caption: 'Side by Side'
   },
   {
-    src: '/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.29 PM.jpeg',
-    caption: 'Forever Us'
-  },
-  {
     src: '/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.42 PM (4).jpeg',
     caption: 'Queen of My Heart'
-  },
-  {
-    src: '/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.43 PM (2).jpeg',
-    caption: 'Endless Beauty'
   },
   {
     src: '/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.43 PM.jpeg',
@@ -93,7 +85,12 @@ export default function MemoryGallery({ onNext, openLightbox }) {
             onClick={() => openLightbox && openLightbox(item.src, item.caption, item.subtext)}
           >
             <div className="polaroid-img-wrap">
-              <img src={item.src} alt={item.caption} className="polaroid-img" />
+              <img
+                src={item.src}
+                alt={item.caption}
+                className={`polaroid-img ${item.caption === 'More Moments to Come' ? 'polaroid-contain' : ''}`}
+                style={item.caption === 'More Moments to Come' ? { objectFit: 'contain', background: '#F6F0FF' } : { objectPosition: 'center 30%' }}
+              />
             </div>
             <div className="polaroid-caption">{item.caption}</div>
             <div className="polaroid-subtext">{item.subtext}</div>

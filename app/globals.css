@@ -414,8 +414,8 @@ html, body {
   position: relative;
   width: 100%;
   max-width: 320px;
-  height: 230px;
-  margin: 10px auto 16px;
+  height: 220px;
+  margin: 12px auto 18px;
   perspective: 1200px;
   cursor: pointer;
   transform-style: preserve-3d;
@@ -430,8 +430,8 @@ html, body {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(180, 160, 220, 0.35);
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  z-index: 2;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  z-index: 5;
 }
 
 .envelope-base-img {
@@ -447,55 +447,62 @@ html, body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 120px;
-  background: linear-gradient(175deg, #DFD4FC 0%, #C9BAF7 70%, #BAA6F3 100%);
+  height: 110px;
+  background: linear-gradient(175deg, #E6DCFE 0%, #D2C4FC 60%, #BBA9F5 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
-  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
   z-index: 10;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  box-shadow: 0 6px 14px rgba(125, 99, 205, 0.25);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 6px 14px rgba(125, 99, 205, 0.22);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .envelope-flap-3d.open {
+  opacity: 1;
   transform: rotateX(180deg);
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Letter inside sliding out */
 .envelope-sliding-letter {
   position: absolute;
-  top: 10px;
-  left: 15px;
-  right: 15px;
-  height: 200px;
+  top: 15px;
+  left: 20px;
+  right: 20px;
+  height: 180px;
   background: #FFFFFF;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   border: 1px solid var(--border-lavender);
   overflow: hidden;
   z-index: 4;
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transform: translateY(0);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .envelope-sliding-letter.slide-up {
+  opacity: 1;
   transform: translateY(-130px);
-  box-shadow: 0 16px 36px rgba(125, 99, 205, 0.3);
+  box-shadow: 0 16px 36px rgba(125, 99, 205, 0.35);
+  z-index: 8;
 }
 
 .sliding-letter-preview-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* Wax Seal with Gold Medallion */
 .wax-seal-button {
   position: absolute;
-  top: 92px;
+  top: 88px;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 58px;
@@ -517,13 +524,13 @@ html, body {
 }
 
 .wax-seal-button.glow-grow {
-  transform: translate(-50%, -50%) scale(1.4);
-  box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), 0 0 60px rgba(229, 192, 123, 0.8);
+  transform: translate(-50%, -50%) scale(1.45);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.95), 0 0 65px rgba(229, 192, 123, 0.85);
 }
 
 .wax-seal-monogram {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #644607;
   text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
@@ -551,37 +558,47 @@ html, body {
   transform: translate(-50%, -50%) scale(2.8);
 }
 
-/* Parting Lavender Curtains */
+/* Parting Lavender Curtains with Keyframe Animation */
 .curtain-panel {
   position: fixed;
   top: 0;
   width: 50%;
   height: 100%;
   background: linear-gradient(180deg, #F9F4FF 0%, #EDE4FE 50%, #FAF6FF 100%);
-  z-index: 100;
-  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 30px rgba(180, 160, 220, 0.3);
+  z-index: 1000;
   pointer-events: none;
 }
 
 .curtain-left {
   left: 0;
-  transform: translateX(0);
-  border-right: 1px solid rgba(201, 186, 247, 0.5);
+  animation: partCurtainLeft 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  border-right: 1.5px solid rgba(201, 186, 247, 0.6);
+  box-shadow: 10px 0 30px rgba(180, 160, 220, 0.35);
 }
 
 .curtain-right {
   right: 0;
-  transform: translateX(0);
-  border-left: 1px solid rgba(201, 186, 247, 0.5);
+  animation: partCurtainRight 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  border-left: 1.5px solid rgba(201, 186, 247, 0.6);
+  box-shadow: -10px 0 30px rgba(180, 160, 220, 0.35);
 }
 
-.curtain-left.part {
-  transform: translateX(-100%);
+@keyframes partCurtainLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
-.curtain-right.part {
-  transform: translateX(100%);
+@keyframes partCurtainRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* ============================================================
@@ -689,23 +706,27 @@ html, body {
   margin-bottom: 16px;
 }
 
-/* Real photo/clip header above question */
+/* Real photo/clip header above question: Portrait 3:4 frame */
 .game-media-header {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 3 / 4;
+  max-height: 290px;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 14px;
-  background: #190F28;
+  background: #F6F0FF;
   position: relative;
-  box-shadow: 0 4px 14px rgba(33, 22, 50, 0.12);
+  box-shadow: 0 4px 14px rgba(33, 22, 50, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .game-media-header img,
 .game-media-header video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -810,18 +831,22 @@ html, body {
 
 .memory-unlock-media {
   width: 100%;
-  height: 160px;
+  aspect-ratio: 3 / 4;
+  max-height: 250px;
   border-radius: 14px;
   overflow: hidden;
   margin: 10px 0;
-  background: #110B1C;
+  background: #F6F0FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .memory-unlock-media img,
 .memory-unlock-media video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -885,19 +910,29 @@ html, body {
 
 .polaroid-img-wrap {
   width: 100%;
-  aspect-ratio: 1 / 1.15;
+  aspect-ratio: 3 / 4;
   border-radius: 10px;
   overflow: hidden;
-  background: #F4EFFF;
+  background: #F6F0FF;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .polaroid-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   display: block;
   transition: transform 0.3s ease;
+}
+
+.polaroid-img.polaroid-contain,
+.polaroid-img.polaroid-bike {
+  object-fit: contain;
+  background: #F6F0FF;
 }
 
 .polaroid-card:hover .polaroid-img {
@@ -975,16 +1010,20 @@ html, body {
 
 .story-reel-thumb {
   width: 100%;
-  height: 160px;
+  aspect-ratio: 3 / 4;
+  height: 180px;
   border-radius: 10px;
   overflow: hidden;
-  background: #211632;
+  background: #F6F0FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .story-reel-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -1009,6 +1048,7 @@ html, body {
   border: 1px solid var(--border-lavender);
   box-shadow: var(--card-shadow);
   margin-bottom: 16px;
+  position: relative;
 }
 
 .video-header-badge {
@@ -1050,6 +1090,29 @@ html, body {
   text-align: center;
 }
 
+.video-mute-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-plum);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-lavender);
+  box-shadow: 0 2px 8px rgba(180, 160, 220, 0.2);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+}
+
+.video-mute-toggle-btn:hover {
+  background: var(--lavender-light);
+  transform: scale(1.02);
+}
+
 /* Video Clips Reel */
 .video-clip-reel-item {
   flex: 0 0 160px;
@@ -1063,21 +1126,25 @@ html, body {
 
 .video-clip-reel-thumb {
   width: 100%;
-  height: 180px;
+  height: 190px;
   border-radius: 10px;
   overflow: hidden;
-  background: #190F28;
+  background: #F6F0FF;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .video-clip-reel-thumb video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 /* ============================================================
-   6. PHOTO PUZZLE (3x3 Grid)
+   6. PHOTO PUZZLE (3x3 Grid) - Portrait 3:4 Board
    ============================================================ */
 .puzzle-controls-bar {
   display: flex;
@@ -1097,8 +1164,8 @@ html, body {
 
 .puzzle-board-wrap {
   width: 100%;
-  max-width: 320px;
-  aspect-ratio: 1 / 1;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;
   margin: 0 auto 16px;
   background: #FFFFFF;
   border-radius: 18px;
@@ -1306,7 +1373,7 @@ html, body {
   max-height: 65vh;
   border-radius: 14px;
   overflow: hidden;
-  background: #110B1C;
+  background: #F6F0FF;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const coreScreenshots = [
   {
@@ -44,6 +44,37 @@ const moreCoupleClips = [
 ];
 
 export default function VideoCallMemories({ onNext, openLightbox }) {
+  const laptopVideoRef = useRef(null);
+  const phoneVideoRef = useRef(null);
+  const [isLaptopMuted, setIsLaptopMuted] = useState(true);
+  const [isPhoneMuted, setIsPhoneMuted] = useState(true);
+
+  useEffect(() => {
+    // Autoplay both videos muted as requested
+    if (laptopVideoRef.current) {
+      laptopVideoRef.current.play().catch((e) => console.log('Autoplay muted caught:', e));
+    }
+    if (phoneVideoRef.current) {
+      phoneVideoRef.current.play().catch((e) => console.log('Autoplay muted caught:', e));
+    }
+  }, []);
+
+  const toggleLaptopMute = () => {
+    if (laptopVideoRef.current) {
+      const nextMuted = !laptopVideoRef.current.muted;
+      laptopVideoRef.current.muted = nextMuted;
+      setIsLaptopMuted(nextMuted);
+    }
+  };
+
+  const togglePhoneMute = () => {
+    if (phoneVideoRef.current) {
+      const nextMuted = !phoneVideoRef.current.muted;
+      phoneVideoRef.current.muted = nextMuted;
+      setIsPhoneMuted(nextMuted);
+    }
+  };
+
   return (
     <div className="screen-container">
       <div className="chapter-narration">
@@ -53,7 +84,7 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
       <h2 className="screen-title">Our Video Calls</h2>
       <p className="screen-subtitle">Miles apart, but always on the same call.</p>
 
-      {/* Main Video: Laptop Call (11.2s) */}
+      {/* Main Video: Laptop Call (11.2s) with Autoplay & Unmute */}
       <div className="video-player-card">
         <div className="video-header-badge">
           <span className="video-tag">Laptop Screen Recording</span>
@@ -61,17 +92,33 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
         </div>
         <div className="video-element-wrap">
           <video
+            ref={laptopVideoRef}
             className="video-element"
-            controls
+            autoPlay
+            muted
+            loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            controls
             src="/assets/sahil/WhatsApp Video 2026-11-29 at 3.16.16 PM.mp4"
           />
         </div>
-        <p className="video-caption-text">Late night giggles & sharing every little detail</p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '6px' }}>
+          <p className="video-caption-text" style={{ margin: 0, textAlign: 'left' }}>
+            Late night giggles & sharing every little detail
+          </p>
+          <button
+            type="button"
+            className="video-mute-toggle-btn"
+            onClick={toggleLaptopMute}
+            style={{ flexShrink: 0 }}
+          >
+            {isLaptopMuted ? '🔊 Unmute' : '🔇 Mute'}
+          </button>
+        </div>
       </div>
 
-      {/* Second Video: Phone Call (8.5s) */}
+      {/* Second Video: Phone Call (8.5s) with Autoplay & Unmute */}
       <div className="video-player-card">
         <div className="video-header-badge">
           <span className="video-tag">Phone Screen Recording</span>
@@ -79,18 +126,34 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
         </div>
         <div className="video-element-wrap">
           <video
+            ref={phoneVideoRef}
             className="video-element"
-            controls
+            autoPlay
+            muted
+            loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            controls
             src="/assets/sahil/WhatsApp Video 2026-11-29 at 3.16.13 PM.mp4"
           />
         </div>
-        <p className="video-caption-text">&quot;Weak Wi-Fi. Switching to cellular&quot; — nothing keeps us from talking</p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '6px' }}>
+          <p className="video-caption-text" style={{ margin: 0, textAlign: 'left' }}>
+            &quot;Weak Wi-Fi. Switching to cellular&quot; — nothing stops us
+          </p>
+          <button
+            type="button"
+            className="video-mute-toggle-btn"
+            onClick={togglePhoneMute}
+            style={{ flexShrink: 0 }}
+          >
+            {isPhoneMuted ? '🔊 Unmute' : '🔇 Mute'}
+          </button>
+        </div>
       </div>
 
-      {/* 4 Core Screenshots Grid */}
-      <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 600, color: 'var(--text-plum)', margin: '14px 0 10px', textAlign: 'center' }}>
+      {/* 4 Core Screenshots Grid: Tall portrait 9:16 contain frames showing full face, header, and buttons */}
+      <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '16px', fontWeight: 600, color: 'var(--text-plum)', margin: '18px 0 10px', textAlign: 'center' }}>
         Video Call Snapshots
       </h3>
 
@@ -108,8 +171,21 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
             }}
             onClick={() => openLightbox && openLightbox(item.src, item.label, 'Video Call Snapshot')}
           >
-            <div style={{ width: '100%', aspectRatio: '9/16', maxHeight: '180px', borderRadius: '10px', overflow: 'hidden', background: '#211632' }}>
-              <img src={item.src} alt={item.label} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <div style={{
+              width: '100%',
+              aspectRatio: '9 / 16',
+              borderRadius: '10px',
+              overflow: 'hidden',
+              background: '#F6F0FF',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <img
+                src={item.src}
+                alt={item.label}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+              />
             </div>
             <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-plum)', textAlign: 'center', marginTop: '6px' }}>
               {item.label}
@@ -118,7 +194,7 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
         ))}
       </div>
 
-      {/* Reel of Best 8 Screenshots */}
+      {/* Reel of Best 8 Screenshots: All upright with Contain */}
       <div className="story-reel-section">
         <h3 className="story-reel-title">
           <span>📱</span> More Video Call Screenshots
@@ -139,13 +215,13 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
         </div>
       </div>
 
-      {/* Reel of More Couple Videos */}
+      {/* Reel of More Couple Videos: Every video autoplays on loop */}
       <div className="story-reel-section">
         <h3 className="story-reel-title">
           <span>🎬</span> More Video Clips Reel
         </h3>
         <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-          Tap to play our candid moments:
+          Autoplaying our candid moments:
         </p>
         <div className="story-reel">
           {moreCoupleClips.map((clip, idx) => (
@@ -153,9 +229,12 @@ export default function VideoCallMemories({ onNext, openLightbox }) {
               <div className="video-clip-reel-thumb">
                 <video
                   src={clip.src}
-                  controls
+                  autoPlay
+                  muted
+                  loop
                   playsInline
-                  preload="metadata"
+                  preload="auto"
+                  controls
                 />
               </div>
               <div className="story-reel-caption">{clip.title}</div>

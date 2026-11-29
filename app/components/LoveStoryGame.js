@@ -7,7 +7,7 @@ const questionsData = [
     chapter: "Chapter 1 • The Beginning",
     question: "Where did our beautiful story first begin?",
     mediaType: "image",
-    mediaSrc: "/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.28 PM (2).jpeg", // 1985 photo
+    mediaSrc: "/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.28 PM (2).jpeg", // 1985 couple photo
     options: [
       { text: "In our college classrooms & corridors", isCorrect: true },
       { text: "At a busy city café during rush hour", isCorrect: false },
@@ -15,7 +15,7 @@ const questionsData = [
       { text: "At an inter-college sports festival", isCorrect: false }
     ],
     memory: "From shy hellos between lectures to sitting side-by-side every single day... college was where destiny quietly began our story. 🎓✨",
-    memoryMedia: "/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.29 PM.jpeg"
+    memoryMedia: "/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.28 PM.jpeg"
   },
   {
     chapter: "Chapter 1 • The Beginning",
@@ -49,7 +49,7 @@ const questionsData = [
     chapter: "Chapter 2 • The Little Journeys",
     question: "What journey did we measure not in kilometers, but in the longing to see each other?",
     mediaType: "video",
-    mediaSrc: "/assets/sahil/WhatsApp Video 2026-11-29 at 3.06.41 PM.mp4", // Journey clip
+    mediaSrc: "/assets/sahil/WhatsApp Video 2026-11-29 at 3.06.41 PM.mp4", // Journey clip (rotated 90 upright)
     options: [
       { text: "Chandrapur to Nagpur", isCorrect: true },
       { text: "Nagpur to Pune", isCorrect: false },
@@ -63,7 +63,7 @@ const questionsData = [
     chapter: "Chapter 3 • The Sweetest Surprise",
     question: "On Sahil's birthday, which playful surprise made his inner child jump with pure joy?",
     mediaType: "image",
-    mediaSrc: "/assets/sahil/WhatsApp Image 2026-11-29 at 2.55.35 PM (2).jpeg", // Mirror selfie
+    mediaSrc: "/assets/sahil/WhatsApp Image 2026-11-29 at 3.06.23 PM.jpeg", // Couple resting heads together, full portrait
     options: [
       { text: "A remote-control car", isCorrect: true },
       { text: "A high-speed flying drone", isCorrect: false },
@@ -143,7 +143,7 @@ export default function LoveStoryGame({ onNext, triggerConfetti }) {
             {q.mediaType === 'image' ? (
               <img src={q.mediaSrc} alt="Question Visual" />
             ) : (
-              <video src={q.mediaSrc} autoPlay loop muted playsInline />
+              <video src={q.mediaSrc} autoPlay loop muted playsInline preload="auto" />
             )}
           </div>
 
@@ -196,7 +196,7 @@ export default function LoveStoryGame({ onNext, triggerConfetti }) {
               <div className="memory-unlock-title">Memory Unlocked ✨</div>
               <div className="memory-unlock-media">
                 {q.memoryMedia.endsWith('.mp4') ? (
-                  <video src={q.memoryMedia} autoPlay loop muted playsInline />
+                  <video src={q.memoryMedia} autoPlay loop muted playsInline preload="auto" />
                 ) : (
                   <img src={q.memoryMedia} alt="Memory Visual" />
                 )}

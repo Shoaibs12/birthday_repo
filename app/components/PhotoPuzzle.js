@@ -115,7 +115,7 @@ export default function PhotoPuzzle({ onNext, triggerConfetti }) {
           <img
             src={puzzlePhotoUrl}
             alt="Reference Portrait"
-            style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', borderRadius: '10px' }}
+            style={{ width: '100%', aspectRatio: '3/4', objectFit: 'cover', borderRadius: '10px' }}
           />
         </div>
       )}

@@ -67,8 +67,8 @@ export default function OpeningEnvelope({ onOpen, startMusic }) {
       {/* Soft lavender parting curtains */}
       {isCurtainsPart && (
         <>
-          <div className={`curtain-panel curtain-left ${isCurtainsPart ? 'part' : ''}`} />
-          <div className={`curtain-panel curtain-right ${isCurtainsPart ? 'part' : ''}`} />
+          <div className="curtain-panel curtain-left" />
+          <div className="curtain-panel curtain-right" />
         </>
       )}
 
