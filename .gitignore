@@ -1,4 +1,21 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Misc
 *.zip
 .DS_Store
 Thumbs.db
 *.log
+
+# Local env files
+.env*.local
+
+# Vercel
+.vercel

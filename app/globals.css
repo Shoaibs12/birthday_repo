@@ -1,7 +1,6 @@
 /* ============================================================
-   LAVENDER HAZE — A Letter Across the Stars
-   Birthday Website for Zoya, from Sahil (29 Nov 2026)
-   Theme: Light Lavender Haze, Dreamy, Romantic, Mobile-first
+   LAVENDER HAZE — A Letter Across the Stars (Next.js Rebuild)
+   Theme: Light Lavender Haze, Mobile-first (390px), Dreamy, Romantic
    ============================================================ */
 
 :root {
@@ -31,7 +30,6 @@
   --tap-min-height: 48px;
 }
 
-/* Base Reset & Box Sizing */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -54,7 +52,7 @@ html, body {
 }
 
 /* Background floating particles canvas */
-#ambient-canvas {
+#ambient-canvas, #confetti-canvas {
   position: fixed;
   top: 0;
   left: 0;
@@ -64,7 +62,11 @@ html, body {
   z-index: 1;
 }
 
-/* Desktop Wrapper to frame mobile view elegantly */
+#confetti-canvas {
+  z-index: 9999;
+}
+
+/* Desktop Wrapper to frame mobile view */
 .app-wrapper {
   min-height: 100vh;
   display: flex;
@@ -72,7 +74,6 @@ html, body {
   align-items: flex-start;
   position: relative;
   z-index: 2;
-  padding: 0;
 }
 
 /* 390px Mobile-first shell */
@@ -141,12 +142,6 @@ html, body {
 
 .nav-btn:active {
   transform: scale(0.92);
-}
-
-.nav-btn.hidden {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
 }
 
 .nav-center {
@@ -243,41 +238,42 @@ html, body {
 
 .progress-fill {
   height: 100%;
-  width: 12.5%;
   background: linear-gradient(90deg, var(--lavender) 0%, var(--romantic-pink) 100%);
   border-radius: 0 2px 2px 0;
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Screens Container */
+/* Screen Viewport and Content Container */
 .screens-viewport {
   flex: 1;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: visible;
 }
 
-.screen {
-  display: none;
-  flex-direction: column;
-  padding: 24px 20px 40px;
-  min-height: calc(100vh - 75px);
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.screen.active {
+.screen-container {
   display: flex;
-  opacity: 1;
-  transform: translateY(0);
+  flex-direction: column;
+  padding: 20px 18px 40px;
+  min-height: calc(100vh - 75px);
+  animation: fadeInStep 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInStep {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Headings & Text */
 .screen-title {
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 25px;
   line-height: 1.25;
   color: var(--text-plum);
   text-align: center;
@@ -289,8 +285,22 @@ html, body {
   font-size: 14px;
   color: var(--text-muted);
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   line-height: 1.5;
+}
+
+.chapter-narration {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lavender-deep);
+  background: var(--lavender-soft);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  margin: 0 auto 12px;
+  text-align: center;
 }
 
 .romantic-pill-tag {
@@ -306,19 +316,6 @@ html, body {
   border-radius: var(--radius-pill);
   margin: 0 auto 12px;
   box-shadow: 0 2px 8px rgba(201, 186, 247, 0.2);
-}
-
-/* Card Styling */
-.haze-card {
-  background: var(--card-bg);
-  border-radius: var(--radius-card);
-  padding: 20px;
-  border: 1px solid var(--border-lavender);
-  box-shadow: var(--card-shadow);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  position: relative;
-  margin-bottom: 20px;
 }
 
 /* Buttons */
@@ -342,7 +339,7 @@ html, body {
   text-decoration: none;
   width: 100%;
   max-width: 320px;
-  margin: 12px auto 0;
+  margin: 14px auto 0;
 }
 
 .btn-primary:hover {
@@ -377,116 +374,219 @@ html, body {
   transform: scale(0.96);
 }
 
-/* Missing asset fallback image frame */
-.asset-missing-placeholder {
+/* ============================================================
+   1. 3D LAYERED ENVELOPE OPENING SEQUENCE
+   ============================================================ */
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 100px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: #FFF0F6;
-  border: 2px dashed var(--romantic-pink);
-  border-radius: 16px;
-  color: var(--text-plum);
-  text-align: center;
-  font-size: 13px;
+  perspective: 1200px;
+  overflow: hidden;
+  padding: 20px 10px;
 }
 
-/* ============================================================
-   SCREEN 1: OPENING
-   ============================================================ */
-#screen-1 {
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  padding-top: 10px;
-}
-
-.opening-balloons-wrap {
-  width: 130px;
-  height: 130px;
-  margin: 0 auto 12px;
+.envelope-decor-balloons {
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
-  padding: 6px;
+  padding: 5px;
   background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--pink-soft) 100%);
   box-shadow: 0 8px 24px rgba(242, 184, 213, 0.35);
   animation: floatBob 3.5s ease-in-out infinite;
-}
-
-.opening-balloons-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.envelope-hero-card {
-  width: 100%;
-  max-width: 320px;
-  margin: 10px auto 16px;
-  cursor: pointer;
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.envelope-hero-card:hover {
-  transform: translateY(-4px) scale(1.02);
-}
-
-.envelope-hero-card:active {
-  transform: scale(0.97);
-}
-
-.envelope-hero-img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 14px 35px rgba(201, 186, 247, 0.35);
-  border: 2px solid rgba(255, 255, 255, 0.8);
-  display: block;
-}
-
-.envelope-tap-pulse {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.95);
-  padding: 6px 16px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--lavender-deep);
-  box-shadow: 0 4px 14px rgba(125, 99, 205, 0.25);
-  white-space: nowrap;
-  animation: pulseGlow 2s infinite;
-}
-
-/* ============================================================
-   SCREEN 2: BIRTHDAY LETTER
-   ============================================================ */
-#screen-2 {
-  padding-top: 10px;
-}
-
-.letter-header-decor {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
   margin-bottom: 12px;
 }
 
-.letter-header-img {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+.envelope-decor-balloons img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--border-lavender);
-  box-shadow: 0 4px 12px rgba(201, 186, 247, 0.25);
+  display: block;
 }
 
+/* 3D Envelope Box */
+.envelope-3d-box {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 230px;
+  margin: 10px auto 16px;
+  perspective: 1200px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.envelope-base-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(180, 160, 220, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+
+.envelope-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 3D Envelope Flap */
+.envelope-flap-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(175deg, #DFD4FC 0%, #C9BAF7 70%, #BAA6F3 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  box-shadow: 0 6px 14px rgba(125, 99, 205, 0.25);
+}
+
+.envelope-flap-3d.open {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Letter inside sliding out */
+.envelope-sliding-letter {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  right: 15px;
+  height: 200px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-lavender);
+  overflow: hidden;
+  z-index: 4;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(0);
+}
+
+.envelope-sliding-letter.slide-up {
+  transform: translateY(-130px);
+  box-shadow: 0 16px 36px rgba(125, 99, 205, 0.3);
+}
+
+.sliding-letter-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+/* Wax Seal with Gold Medallion */
+.wax-seal-button {
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFEBAA 0%, #E5C07B 40%, #C49838 80%, #946E1A 100%);
+  border: 2px solid #FFF3D1;
+  box-shadow: 0 4px 16px rgba(196, 152, 56, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.wax-seal-button:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.wax-seal-button.glow-grow {
+  transform: translate(-50%, -50%) scale(1.4);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), 0 0 60px rgba(229, 192, 123, 0.8);
+}
+
+.wax-seal-monogram {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: #644607;
+  text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+/* Golden Light Burst Overlay */
+.golden-light-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 350px;
+  transform: translate(-50%, -50%) scale(0.2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 210, 0.95) 0%, rgba(255, 215, 100, 0.6) 40%, rgba(201, 186, 247, 0) 75%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 25;
+  transition: transform 0.7s ease-out, opacity 0.7s ease-out;
+}
+
+.golden-light-burst.burst {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(2.8);
+}
+
+/* Parting Lavender Curtains */
+.curtain-panel {
+  position: fixed;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(180deg, #F9F4FF 0%, #EDE4FE 50%, #FAF6FF 100%);
+  z-index: 100;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 30px rgba(180, 160, 220, 0.3);
+  pointer-events: none;
+}
+
+.curtain-left {
+  left: 0;
+  transform: translateX(0);
+  border-right: 1px solid rgba(201, 186, 247, 0.5);
+}
+
+.curtain-right {
+  right: 0;
+  transform: translateX(0);
+  border-left: 1px solid rgba(201, 186, 247, 0.5);
+}
+
+.curtain-left.part {
+  transform: translateX(-100%);
+}
+
+.curtain-right.part {
+  transform: translateX(100%);
+}
+
+/* ============================================================
+   2. BIRTHDAY LETTER
+   ============================================================ */
 .letter-paper-wrapper {
   position: relative;
   width: 100%;
@@ -511,7 +611,7 @@ html, body {
 .letter-content-overlay {
   position: relative;
   z-index: 2;
-  padding: 26px 20px;
+  padding: 24px 20px;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -535,10 +635,6 @@ html, body {
   text-align: justify;
 }
 
-.letter-body-p:last-of-type {
-  margin-bottom: 20px;
-}
-
 .letter-signature {
   font-family: var(--font-heading);
   font-size: 19px;
@@ -557,25 +653,8 @@ html, body {
 }
 
 /* ============================================================
-   SCREEN 3: LOVE STORY GAME
+   3. LOVE STORY GAME WITH PHOTO/VIDEO HEADERS
    ============================================================ */
-#screen-3 {
-  padding-top: 10px;
-}
-
-.game-chapter-badge {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--lavender-deep);
-  background: var(--lavender-soft);
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  display: inline-block;
-  margin-bottom: 8px;
-}
-
 .game-progress-pills {
   display: flex;
   gap: 6px;
@@ -601,22 +680,42 @@ html, body {
   background: var(--romantic-pink);
 }
 
-.game-question-box {
+.game-question-card {
   background: var(--card-bg);
   border-radius: var(--radius-card);
-  padding: 22px 18px;
+  padding: 16px;
   border: 1px solid var(--border-lavender);
   box-shadow: var(--card-shadow);
   margin-bottom: 16px;
 }
 
+/* Real photo/clip header above question */
+.game-media-header {
+  width: 100%;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #190F28;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(33, 22, 50, 0.12);
+}
+
+.game-media-header img,
+.game-media-header video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .game-question-text {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.4;
   color: var(--text-plum);
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-weight: 600;
 }
 
@@ -629,7 +728,7 @@ html, body {
 .game-option-btn {
   width: 100%;
   min-height: 48px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   background: #FFFFFF;
   border: 1.5px solid rgba(201, 186, 247, 0.4);
   border-radius: 16px;
@@ -641,7 +740,7 @@ html, body {
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   transition: all 0.2s ease;
   box-shadow: 0 2px 6px rgba(180, 160, 220, 0.08);
 }
@@ -685,34 +784,44 @@ html, body {
   color: #FFFFFF;
 }
 
-/* Gentle feedback message */
 .game-feedback-msg {
   font-size: 13px;
   text-align: center;
   min-height: 20px;
   margin-top: 10px;
   font-weight: 500;
-  transition: all 0.3s ease;
 }
 
 .game-feedback-msg.hint {
   color: #B46289;
 }
 
-/* Memory Unlock Card */
+/* Memory Unlock Card with Photo/Clip */
 .memory-unlock-modal {
-  display: none;
   background: linear-gradient(145deg, #FFFFFF 0%, #FAF6FF 100%);
   border: 2px solid var(--lavender);
   border-radius: 20px;
-  padding: 20px 18px;
+  padding: 16px;
   margin-top: 14px;
   box-shadow: 0 12px 30px rgba(125, 99, 205, 0.2);
   animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
   text-align: center;
 }
 
-.memory-unlock-modal.show {
+.memory-unlock-media {
+  width: 100%;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 10px 0;
+  background: #110B1C;
+}
+
+.memory-unlock-media img,
+.memory-unlock-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -722,20 +831,18 @@ html, body {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--romantic-pink);
-  margin-bottom: 6px;
 }
 
 .memory-unlock-text {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--text-plum);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-/* Game completion banner */
+/* Game Completed Card */
 .game-completed-card {
-  display: none;
   background: linear-gradient(135deg, #FFF7FC 0%, #F5EFFF 100%);
   border: 2px solid var(--romantic-pink);
   border-radius: var(--radius-card);
@@ -745,17 +852,9 @@ html, body {
   animation: popIn 0.4s ease;
 }
 
-.game-completed-card.show {
-  display: block;
-}
-
 /* ============================================================
-   SCREEN 4: MEMORY GALLERY
+   4. MEMORY GALLERY & "MORE MOMENTS" STORY REEL
    ============================================================ */
-#screen-4 {
-  padding-top: 10px;
-}
-
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -822,13 +921,87 @@ html, body {
   margin-top: 2px;
 }
 
-/* ============================================================
-   SCREEN 5: VIDEO CALL MEMORIES
-   ============================================================ */
-#screen-5 {
-  padding-top: 10px;
+/* Horizontal Story Reel */
+.story-reel-section {
+  margin-top: 10px;
+  margin-bottom: 24px;
 }
 
+.story-reel-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-plum);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-reel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lavender) transparent;
+}
+
+.story-reel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.story-reel::-webkit-scrollbar-thumb {
+  background: var(--lavender);
+  border-radius: 10px;
+}
+
+.story-reel-item {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 8px;
+  border: 1px solid var(--border-lavender);
+  box-shadow: 0 6px 18px rgba(180, 160, 220, 0.15);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.story-reel-item:hover {
+  transform: translateY(-3px);
+}
+
+.story-reel-thumb {
+  width: 100%;
+  height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #211632;
+}
+
+.story-reel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-reel-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-plum);
+  margin-top: 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   5. VIDEO CALL MEMORIES & VIDEO REEL
+   ============================================================ */
 .video-player-card {
   background: var(--card-bg);
   border-radius: 20px;
@@ -877,77 +1050,40 @@ html, body {
   text-align: center;
 }
 
-.screenshots-section-title {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-plum);
-  margin: 18px 0 10px;
-  text-align: center;
-}
-
-.video-screenshots-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.screenshot-item {
+/* Video Clips Reel */
+.video-clip-reel-item {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
   background: #FFFFFF;
   border-radius: 14px;
   padding: 8px;
-  border: 1px solid rgba(201, 186, 247, 0.4);
-  box-shadow: 0 4px 14px rgba(180, 160, 220, 0.14);
-  cursor: pointer;
-  transition: transform 0.2s ease;
+  border: 1px solid var(--border-lavender);
+  box-shadow: 0 6px 18px rgba(180, 160, 220, 0.15);
 }
 
-.screenshot-item:hover {
-  transform: translateY(-2px);
-}
-
-.screenshot-thumb-wrap {
+.video-clip-reel-thumb {
   width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: 180px;
+  height: 180px;
   border-radius: 10px;
   overflow: hidden;
-  background: #211632;
+  background: #190F28;
+  position: relative;
 }
 
-.screenshot-thumb {
+.video-clip-reel-thumb video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-}
-
-.screenshot-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-plum);
-  text-align: center;
-  margin-top: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* ============================================================
-   SCREEN 6: PHOTO PUZZLE GAME
+   6. PHOTO PUZZLE (3x3 Grid)
    ============================================================ */
-#screen-6 {
-  padding-top: 10px;
-  text-align: center;
-}
-
 .puzzle-controls-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
-  padding: 0 4px;
 }
 
 .puzzle-move-counter {
@@ -959,28 +1095,6 @@ html, body {
   border-radius: var(--radius-pill);
 }
 
-.puzzle-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.puzzle-btn-mini {
-  background: #FFFFFF;
-  border: 1px solid var(--border-lavender);
-  border-radius: var(--radius-pill);
-  padding: 4px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-plum);
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(180, 160, 220, 0.1);
-}
-
-.puzzle-btn-mini:active {
-  transform: scale(0.95);
-}
-
-/* 3x3 Puzzle Grid */
 .puzzle-board-wrap {
   width: 100%;
   max-width: 320px;
@@ -1015,10 +1129,6 @@ html, body {
   user-select: none;
 }
 
-.puzzle-tile:hover {
-  filter: brightness(1.05);
-}
-
 .puzzle-tile.selected {
   outline: 3px solid #7D63CD;
   box-shadow: 0 0 16px rgba(125, 99, 205, 0.6);
@@ -1040,57 +1150,11 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(2px);
-}
-
-/* Puzzle Preview Popover / Modal */
-.puzzle-preview-card {
-  display: none;
-  background: #FFFFFF;
-  border: 1px solid var(--border-lavender);
-  border-radius: 16px;
-  padding: 12px;
-  margin: 0 auto 16px;
-  max-width: 220px;
-  box-shadow: 0 8px 24px rgba(180, 160, 220, 0.2);
-}
-
-.puzzle-preview-card.show {
-  display: block;
-}
-
-.puzzle-preview-img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.puzzle-success-banner {
-  display: none;
-  background: linear-gradient(135deg, #FAF4FF 0%, #FFF5FA 100%);
-  border: 2px solid var(--romantic-pink);
-  border-radius: 20px;
-  padding: 18px;
-  margin-top: 14px;
-  box-shadow: 0 10px 28px rgba(242, 184, 213, 0.35);
-  animation: popIn 0.35s ease;
-}
-
-.puzzle-success-banner.show {
-  display: block;
 }
 
 /* ============================================================
-   SCREEN 7: SECRET PROMISE
+   7. SECRET PROMISE
    ============================================================ */
-#screen-7 {
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  padding-top: 10px;
-}
-
 .promise-portal-aura {
   position: relative;
   width: 100%;
@@ -1104,6 +1168,7 @@ html, body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: auraGlow 4s ease-in-out infinite alternate;
+  text-align: center;
 }
 
 @keyframes auraGlow {
@@ -1117,19 +1182,6 @@ html, body {
   }
 }
 
-.promise-star-icon {
-  font-size: 28px;
-  color: var(--romantic-pink);
-  margin-bottom: 12px;
-  display: inline-block;
-  animation: starPulse 2.5s infinite ease-in-out;
-}
-
-@keyframes starPulse {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.15) rotate(10deg); }
-}
-
 .promise-quote-text {
   font-family: var(--font-heading);
   font-size: 17px;
@@ -1137,7 +1189,6 @@ html, body {
   color: #26163C;
   margin-bottom: 18px;
   font-style: italic;
-  position: relative;
 }
 
 .promise-future-text {
@@ -1149,40 +1200,9 @@ html, body {
   margin-bottom: 16px;
 }
 
-.promise-signature {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* ============================================================
-   SCREEN 8: FINAL CELEBRATION
+   8. FINAL CELEBRATION
    ============================================================ */
-#screen-8 {
-  text-align: center;
-  align-items: center;
-  padding-top: 10px;
-}
-
-.celebration-decor-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.celebration-balloons-img {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 4px 14px rgba(242, 184, 213, 0.35);
-  border: 2px solid #FFFFFF;
-}
-
 .cake-hero-wrap {
   width: 100%;
   max-width: 320px;
@@ -1200,12 +1220,6 @@ html, body {
   height: 220px;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
-}
-
-.cake-hero-wrap.wished .cake-hero-img {
-  filter: brightness(1.08) saturate(1.1);
-  transform: scale(1.03);
 }
 
 .cake-glow-overlay {
@@ -1224,9 +1238,7 @@ html, body {
   opacity: 1;
 }
 
-/* Post-wish card */
 .wish-revealed-card {
-  display: none;
   background: linear-gradient(145deg, #FFFFFF 0%, #FFF7FC 100%);
   border: 2px solid var(--romantic-pink);
   border-radius: var(--radius-card);
@@ -1237,42 +1249,8 @@ html, body {
   text-align: center;
 }
 
-.wish-revealed-card.show {
-  display: block;
-}
-
-.wish-heart-burst {
-  font-size: 32px;
-  margin-bottom: 8px;
-  display: inline-block;
-  animation: heartbeat 1.4s infinite;
-}
-
-.wish-final-title {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-plum);
-  margin-bottom: 10px;
-}
-
-.wish-final-msg {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  line-height: 1.6;
-  color: #2F2144;
-  margin-bottom: 16px;
-}
-
-.wish-signoff {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--lavender-deep);
-}
-
 /* ============================================================
-   LIGHTBOX MODAL (FOR GALLERY & SCREENSHOTS)
+   LIGHTBOX MODAL
    ============================================================ */
 .lightbox-modal {
   position: fixed;
@@ -1280,21 +1258,15 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(22, 14, 34, 0.82);
+  background: rgba(22, 14, 34, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  display: none;
+  display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 100;
+  z-index: 1000;
   padding: 20px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.lightbox-modal.show {
-  display: flex;
-  opacity: 1;
+  animation: fadeIn 0.25s ease;
 }
 
 .lightbox-content-box {
@@ -1305,7 +1277,6 @@ html, body {
   width: 100%;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
   position: relative;
-  animation: popIn 0.3s ease;
   display: flex;
   flex-direction: column;
   max-height: 90vh;
@@ -1341,46 +1312,16 @@ html, body {
   justify-content: center;
 }
 
-.lightbox-img {
+.lightbox-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
-.lightbox-caption-text {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-plum);
-  text-align: center;
-  margin-top: 10px;
-}
-
-.lightbox-sub-text {
-  font-size: 12px;
-  color: var(--text-muted);
-  text-align: center;
-  margin-top: 2px;
-}
-
-/* ============================================================
-   ANIMATIONS & KEYFRAMES
-   ============================================================ */
+/* General Animations */
 @keyframes floatBob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 4px 14px rgba(125, 99, 205, 0.25);
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    box-shadow: 0 6px 20px rgba(125, 99, 205, 0.5);
-    transform: translateX(-50%) scale(1.04);
-  }
 }
 
 @keyframes gentleWobble {
@@ -1397,20 +1338,7 @@ html, body {
   100% { transform: scale(1); opacity: 1; }
 }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.2); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.15); }
-}
-
-/* Confetti canvas */
-#confetti-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 999;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
