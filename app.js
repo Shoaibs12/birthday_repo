@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     8: { title: "Screen 8 of 8", subtitle: "Happy Birthday Zoya!" }
   };
 
-  // Love Story Questions (4 Chapters, 7 Questions)
+  // Love Story Questions (3 Chapters, 5 Questions)
   const gameQuestions = [
     {
       chapter: "Chapter 1 • The Beginning",
@@ -90,28 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: "A miniature vintage sports car", isCorrect: false }
       ],
       memory: "You remembered the kid inside me! Unwrapping that remote-control car is one of my all-time happiest birthday memories. 🏎️🎁"
-    },
-    {
-      chapter: "Chapter 3 • The Sweetest Surprise",
-      question: "What heartfelt keepsakes accompanied the midnight cake and gifts on that day?",
-      options: [
-        { text: "Couple-photo mug, midnight cake & handwritten letters", isCorrect: true },
-        { text: "A silver engraved bracelet & watch", isCorrect: false },
-        { text: "A wooden framed photo collage", isCorrect: false },
-        { text: "A customized leather wallet & pen", isCorrect: false }
-      ],
-      memory: "Sipping coffee from our couple mug, blowing out midnight candles, and reading your handwritten words... I treasure every single letter you wrote. ☕💌"
-    },
-    {
-      chapter: "Chapter 4 • The Little Things",
-      question: "What comfort food & dessert combo always hits the sweet spot for our cravings?",
-      options: [
-        { text: "Raja More noodles & Frulato's Choco Lava Bomb", isCorrect: true },
-        { text: "Spicy street momos & Belgian waffle", isCorrect: false },
-        { text: "Schezwan fried noodles & sizzling brownie", isCorrect: false },
-        { text: "Butter chicken with naan & rabdi kulfi", isCorrect: false }
-      ],
-      memory: "Slurping hot Raja More noodles followed by the heavenly molten chocolate of Frulato's Choco Lava Bomb... our ultimate happiness! 🍜🍫"
     }
   ];
 
@@ -372,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nextIdx < gameQuestions.length) {
         loadGameQuestion(nextIdx);
       } else {
-        // All 7 questions complete!
+        // All questions complete!
         if (gameQuestionBox) gameQuestionBox.style.display = 'none';
         if (memoryUnlockModal) memoryUnlockModal.classList.remove('show');
         if (gameCompletedCard) gameCompletedCard.classList.add('show');

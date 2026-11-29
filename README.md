@@ -11,7 +11,7 @@ A mobile-first, multi-page birthday experience for Zoya, from Sahil. Built with 
 - **8 Distinct Chapter Screens**:
   1. **Opening**: Floating pastel balloons, wax-sealed lavender envelope with audio unlock.
   2. **Birthday Letter**: Overlaid on watercolour lavender stationery, tracing friendship to life partners.
-  3. **Love Story Game**: 4 chapters, 7 interactive trivia questions with gentle hints and memory unlock cards.
+  3. **Love Story Game**: 3 chapters, 5 interactive trivia questions with gentle hints and memory unlock cards.
   4. **Memory Gallery**: 6 Polaroids with full-screen lightbox photo view.
   5. **Video Call Memories**: Authentic screen recordings and video call snapshots.
   6. **Photo Puzzle Game**: 3x3 interactive tile swap puzzle of their favourite 1980s portrait.
